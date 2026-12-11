@@ -1,0 +1,79 @@
+@keyframes number-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes bounce {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.35) translateY(-8px); }
+  70%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate(0, -10vh) rotate(0deg);
+    opacity: 1;
+  }
+  70% { opacity: 1; }
+  100% {
+    transform: translate(var(--dx, 0px), 110vh) rotate(var(--rot, 360deg));
+    opacity: 0;
+  }
+}
+
+@keyframes confetti-life {
+  from { opacity: 1; }
+  to { opacity: 1; }
+}
+
+.number-stage { animation: number-in var(--dur-base) ease-out; }
+.bounce { animation: bounce var(--dur-shake) ease-out; }
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  animation: confetti-life var(--dur-confetti) linear forwards;
+}
+
+.confetti > span {
+  position: absolute;
+  top: 0;
+  left: var(--x, 50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background-color: #FF5E8A;
+  animation: confetti-fall var(--dur-confetti) ease-in forwards;
+}
+
+.confetti > span::before,
+.confetti > span::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  animation: confetti-fall var(--dur-confetti) ease-in forwards;
+}
+
+.confetti > span::before { left: -18px; top: -14px; background-color: #FFC53D; }
+.confetti > span::after { left: 18px; top: -26px; background-color: #3DB8FF; }
+
+.confetti > span:nth-child(6n + 1) { background-color: #FF5E8A; }
+.confetti > span:nth-child(6n + 2) { background-color: #FFB300; }
+.confetti > span:nth-child(6n + 3) { background-color: #2ECC71; }
+.confetti > span:nth-child(6n + 4) { background-color: #3D8BFF; }
+.confetti > span:nth-child(6n + 5) { background-color: #A66CFF; }
+.confetti > span:nth-child(6n)     { background-color: #FF7A3D; }
+
+.confetti > span:nth-child(3n + 1)::before { background-color: #FFD93D; }
+.confetti > span:nth-child(3n + 2)::before { background-color: #6BE3A0; }
+.confetti > span:nth-child(3n)::before     { background-color: #FF8FB1; }
+
+.confetti > span:nth-child(4n + 1)::after { background-color: #4DD0E1; }
+.confetti > span:nth-child(4n + 2)::after { background-color: #C792FF; }
+.confetti > span:nth-child(4n + 3)::after { background-color: #FFA84D; }
+.confetti > span:nth-child(4n)::after     { background-color: #7BE04D; }
