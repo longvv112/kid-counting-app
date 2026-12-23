@@ -1,0 +1,36 @@
+:root {
+  --num-bg-1: #ffe1e1;
+  --num-bg-2: #ffe8cc;
+  --num-bg-3: #fff5c2;
+  --num-bg-4: #e3f6c8;
+  --num-bg-5: #cff5e0;
+  --num-bg-6: #cdeff5;
+  --num-bg-7: #d6e6ff;
+  --num-bg-8: #e2daff;
+  --num-bg-9: #f6d9f5;
+  --num-bg-10: #f0e4d4;
+
+  --color-text: #1f2430;
+  --color-surface: #ffffff;
+  --color-try-again: #ffd27f;
+  /* Đáp án đúng đã được chọn. */
+  --color-selected: #9be3a8;
+
+  /* Bóng của nút: nổi (bấm được), lún (đang nhấn), lõm (đang được chọn). */
+  --btn-raised: 0 5px 0 rgba(0, 0, 0, 0.22), 0 9px 12px rgba(0, 0, 0, 0.14);
+  --btn-pressed: 0 2px 0 rgba(0, 0, 0, 0.22), 0 3px 5px rgba(0, 0, 0, 0.14);
+  --btn-sunken: inset 0 3px 6px rgba(0, 0, 0, 0.35);
+
+  --font-main: 'Baloo 2', ui-rounded, 'Nunito', system-ui, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+
+  --dur-fast: 100ms;
+  --dur-base: 250ms;
+  --dur-shake: 300ms;
+  --dur-confetti: 1000ms;
+}
+
+body {
+  font-size: 16px;
+  font-family: var(--font-main);
+}
