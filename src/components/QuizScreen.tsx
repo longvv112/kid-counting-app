@@ -20,7 +20,7 @@ import {
   createQuizState,
   quizReducer,
 } from '../logic/quizEngine';
-import { effectDurationMs } from '../logic/soundService';
+// import { effectDurationMs } from '../logic/soundService';
 import type { SoundEffect } from '../logic/soundService';
 import { speechDurationMs } from '../logic/speechService';
 import { ALL_QUIZ_TYPES } from '../logic/quizTypes';
@@ -94,7 +94,7 @@ export function QuizScreen({
     window.clearTimeout(speakTimerRef.current);
     speakTimerRef.current = window.setTimeout(
       () => void speak(value),
-      effectDurationMs(effect) + 150
+      // effectDurationMs(effect) + 150
     );
   };
   // Hoàn thành cả câu: đọc số trước, đợi đọc xong rồi mới phát hiệu ứng "correct" làm âm kết thúc.
