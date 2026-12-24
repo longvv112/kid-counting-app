@@ -1,0 +1,1508 @@
+/* Layout và kiểu dáng cho toàn ứng dụng. Chỉ dùng token trong tokens.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  /* Cắt phần tràn ngang bằng `clip`, không dùng `hidden`: `hidden` trên cả html và body biến body
+     thành một vùng cuộn riêng (overflow-y tự thành auto), và cú vuốt dừng ở đó thay vì cuộn trang. */
+  overflow-x: clip;
+  /* Chỉ cho vuốt cuộn, không cho zoom bằng hai ngón hay chạm đúp (touch-action của phần tử
+     con được giao với giá trị này, nên thẻ kéo thả vẫn có `none` riêng). */
+  touch-action: pan-x pan-y;
+}
+
+html {
+  /* Không kéo-để-tải-lại và không nảy cuối trang, tránh bé vô tình làm mất màn hình đang chơi.
+     Chỉ đặt ở html (vùng cuộn của trang); đặt ở body sẽ chặn cú vuốt chuyển lên trang. */
+  overscroll-behavior: none;
+}
+
+body {
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  /* Không bôi đen chữ, không hiện menu giữ lâu (callout) và không có vệt sáng khi chạm. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  /* Không tự phóng chữ khi xoay ngang trên điện thoại. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button {
+  font-family: inherit;
+  color: var(--color-text);
+}
+
+/* ---------- Khung ứng dụng ---------- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+  font-family: inherit;
+  color: var(--color-text);
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-text);
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-error {
+  margin: 0;
+  padding: 8px 16px;
+  background-color: var(--color-try-again);
+  color: var(--color-text);
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  background-color: var(--screen-bg);
+  color: var(--color-text);
+  transition: background-color var(--dur-base);
+}
+
+.learn-screen,
+.quiz-screen {
+  width: 100%;
+}
+
+/* ---------- Số và chữ ---------- */
+
+.number-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.number-numeral {
+  font-size: 120px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+/* ---------- Lưới đối tượng đếm ---------- */
+
+.counting-grid {
+  --obj-size: clamp(48px, min(14vw, 12vh), 96px);
+  display: grid;
+  grid-template-columns: repeat(5, var(--obj-size));
+  grid-auto-flow: row;
+  grid-auto-rows: var(--obj-size);
+  gap: 8px;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.counting-object {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--obj-size);
+  height: var(--obj-size);
+  min-width: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  cursor: pointer;
+  transition: transform var(--dur-fast), border-color var(--dur-fast);
+}
+
+.object-emoji,
+.object-placeholder {
+  display: block;
+  /* font-size dùng cho ký tự emoji dự phòng khi ảnh tĩnh lỗi. */
+  font-size: calc(var(--obj-size) * 0.6);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Ảnh tĩnh chiếm 70% ô (Requirement 1.2: ít nhất 60%). */
+.object-emoji {
+  width: 70%;
+  aspect-ratio: 1;
+}
+
+/* ---------- Tranh của câu đếm (Count_Quiz) ---------- */
+
+/* Khung vuông 4×4 ô (logic/sceneLayout.ts). Ở màn 320 px khung rộng 288 px,
+   mỗi ô 72 px, nút nhỏ nhất 68% ô ≈ 49 px. 55vh giữ đủ chỗ cho nút đáp án trên màn thấp. */
+.scene-frame {
+  position: relative;
+  width: min(100%, 440px, max(288px, 55vh));
+  aspect-ratio: 1;
+  border-radius: 24px;
+  /* Viền bằng box-shadow để không thu nhỏ vùng đặt đồ vật (vị trí tính theo % khung). */
+  box-shadow: inset 0 0 0 3px var(--color-text);
+  /* Trời xanh phía trên, cỏ xanh phía dưới. */
+  background: linear-gradient(
+    to bottom,
+    #ffc9e2 0%,
+    #fff0f7 52%,
+    #9fdc84 52%,
+    #6fbf5a 100%
+  );
+  container-type: inline-size;
+}
+
+.scene-object {
+  position: absolute;
+  min-width: 0;
+  min-height: 0;
+  background-color: transparent;
+}
+
+.scene-tilt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.scene-object .object-emoji,
+.scene-object .object-placeholder {
+  width: 85%;
+  /* Ký tự dự phòng: khoảng 60% cạnh nút (nút lớn nhất 20% khung). */
+  font-size: 11cqw;
+}
+
+/* ---------- Hình emoji (ảnh tĩnh, hoạt hình, ký tự dự phòng) ---------- */
+
+.emoji-figure {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.emoji-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.emoji-anim {
+  position: absolute;
+  inset: 0;
+}
+
+/* lottie-web đặt kích thước inline cho svg; ép vừa khung. */
+.emoji-anim svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.emoji-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+}
+
+.object-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background-color: var(--color-try-again);
+  color: var(--color-text);
+  font-weight: 800;
+}
+
+/* Viền + phóng to khi đã chọn. */
+.counting-object.is-highlighted {
+  border-color: var(--color-text);
+  transform: scale(1.1);
+}
+
+.counting-object.is-highlighted[data-pressed] {
+  transform: scale(1.04);
+}
+
+/* ---------- Nút điều khiển ---------- */
+
+.learn-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.control-button,
+.nav-button,
+.number-button,
+.answer-option {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 2px solid var(--color-text);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform var(--dur-fast), background-color var(--dur-fast),
+    border-color var(--dur-fast);
+}
+
+/* `data-pressed` do hook usePressFeedback gắn khi đang ấn (thay cho :active, có thể bị kẹt). */
+.control-button[data-pressed]:not(:disabled),
+.nav-button[data-pressed],
+.number-button[data-pressed],
+.answer-option[data-pressed]:not(:disabled),
+.counting-object[data-pressed] {
+  transform: scale(0.96);
+}
+
+.control-button:focus-visible,
+.nav-button:focus-visible,
+.number-button:focus-visible,
+.answer-option:focus-visible,
+.counting-object:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* Disabled: viền liền, mọi màu chuyển xám (cả emoji bên trong), không giảm opacity. */
+.control-button:disabled,
+.answer-option:disabled {
+  background-color: #e4e6ec;
+  border-color: #9a9fad;
+  border-style: solid;
+  color: #6b7080;
+  cursor: not-allowed;
+  opacity: 1;
+  filter: grayscale(1);
+}
+
+/* Đáp án đúng đã được chọn: nút như bị ấn xuống (hạ đúng bằng độ cao của bóng đổ, bóng chuyển
+   vào trong), viền màu chủ đạo, nền màu chủ đạo pha trong suốt. Ghi đè kiểu disabled xám ở trên. */
+.answer-option.is-selected:disabled {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-text);
+  filter: none;
+  cursor: default;
+  transform: translateY(5px);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0), inset 0 4px 8px rgba(0, 0, 0, 0.28);
+}
+
+.prev-button,
+.speak-button,
+.next-button {
+  min-width: 64px;
+  font-size: 28px;
+}
+
+/* ---------- Lớp phủ khi trả lời đúng cả câu ---------- */
+
+.done-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  /* Nền mờ để vẫn thấy đồ vật đang chuyển động phía sau. */
+  background-color: rgba(0, 0, 0, 0.35);
+  /* Chỉ nút ▶ bấm được; chạm ra ngoài nút không làm gì. */
+  touch-action: manipulation;
+}
+
+.done-next-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  margin: 0;
+  padding: 0;
+  border: 4px solid var(--color-text);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 52px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform var(--dur-fast);
+}
+
+.done-next-button[data-pressed] {
+  transform: scale(0.94);
+}
+
+.done-next-button:focus-visible {
+  outline: 4px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+/* Màn thấp (điện thoại nằm ngang): thu nhỏ để vẫn vừa một màn hình. */
+@media (max-height: 420px) {
+  .done-overlay {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .done-next-button {
+    width: 88px;
+    height: 88px;
+    font-size: 40px;
+  }
+}
+
+/* ---------- Thanh điều hướng ---------- */
+
+.nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Nút chỉ có biểu tượng: làm to cho trẻ dễ nhận ra. */
+.nav-button {
+  font-size: 28px;
+  min-width: 56px;
+}
+
+/* ---------- Chọn số ---------- */
+
+.number-selector {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.number-button {
+  padding: 8px;
+  min-width: 48px;
+}
+
+/* ---------- Thông báo ---------- */
+
+.notice {
+  min-height: 1.5em;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: center;
+}
+
+/* ---------- Quiz ---------- */
+
+.answer-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.answer-option {
+  min-width: 64px;
+  font-size: 32px;
+}
+
+/* Nhận biết số: 3 nút số lớn là nội dung chính của màn hình. */
+.answer-options--large {
+  gap: 16px;
+}
+
+.answer-options--large .answer-option {
+  min-width: 96px;
+  min-height: 96px;
+  padding: 8px;
+  border-radius: 20px;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ---------- Quiz: hàng nút 🔊 và nhóm đồ vật dùng chung ---------- */
+
+.listen-top,
+.compare-top,
+.count-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Nhóm đồ vật (lưới 5 cột) của câu Ghép số. */
+.group-cell {
+  width: 100%;
+  max-width: 318px;
+  min-width: 0;
+}
+
+.group-grid {
+  /* Cạnh mỗi ô theo bề rộng khung chứa (.match-grid-wrap). */
+  --s: calc((100cqw - 16px) / 5);
+  display: grid;
+  grid-template-columns: repeat(5, var(--s));
+  grid-auto-rows: var(--s);
+  gap: 4px;
+  justify-content: center;
+}
+
+.group-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* font-size dùng cho ký tự emoji dự phòng khi ảnh tĩnh lỗi. */
+  font-size: calc(var(--s) * 0.6);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.group-emoji .emoji-figure {
+  width: 85%;
+  height: 85%;
+}
+
+/* ---------- Quiz: Ghép số (kéo thả) ---------- */
+
+.match-quiz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.match-groups {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Ô số bên trái, lưới đồ vật bên phải. */
+.match-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  transition: transform var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+/* Thẻ đang được kéo qua nhóm này. */
+.match-group.is-over {
+  transform: scale(1.03);
+  box-shadow: 0 0 0 4px var(--color-text);
+}
+
+.match-grid-wrap {
+  container-type: inline-size;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.match-slot,
+.match-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.match-slot {
+  border: 3px dashed var(--color-text);
+}
+
+.match-group.is-matched .match-slot {
+  border-style: solid;
+  background-color: var(--screen-bg, transparent);
+}
+
+.match-cards {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.match-card {
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  border: 3px solid var(--color-text);
+  background-color: var(--color-surface);
+  cursor: grab;
+  /* Không cuộn hay chọn chữ khi kéo bằng cảm ứng. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.match-card:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.match-card.is-dragging {
+  cursor: grabbing;
+}
+
+/* Ô cố định của mỗi thẻ: giữ nguyên bố cục hàng thẻ khi thẻ được ghép hoặc đang kéo. */
+.match-card-slot {
+  position: relative;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+}
+
+@media (min-width: 600px) {
+  .match-groups {
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .match-groups .group-cell {
+    flex: 1 1 0;
+  }
+
+  .match-group {
+    height: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* ---------- Chữ chỉ dành cho trình đọc màn hình ---------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Khu vực phụ huynh ---------- */
+
+/* Nút ⚙️: bấm là mở khu vực phụ huynh. */
+.parent-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--color-text);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.parent-button:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.parent-button-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.parent-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  min-width: 0;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.parent-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 2px solid var(--color-text);
+}
+
+.parent-bar h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.parent-bar h1:focus {
+  outline: none;
+}
+
+.parent-bar h1:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.parent-done {
+  font-size: 18px;
+}
+
+.parent-content {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Kết quả đúng/sai cho phụ huynh. */
+.parent-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.parent-score h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Bảng đúng/sai theo từng loại câu đố, dòng cuối là tổng. */
+.parent-score-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+
+.parent-score-table th,
+.parent-score-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #c9ccd6;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.parent-score-table th[scope='row'],
+.parent-score-table thead th:first-child {
+  text-align: left;
+  white-space: normal;
+  font-weight: 600;
+}
+
+.parent-score-table thead th {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.parent-score-table td {
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.parent-score-table tfoot th,
+.parent-score-table tfoot td {
+  border-top: 2px solid var(--color-text);
+  border-bottom: 0;
+  font-weight: 800;
+}
+
+.parent-score-reset {
+  font-size: 18px;
+}
+
+.quiz-type-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Nhóm "Âm thanh" và nhóm "Loại câu đố" cách nhau như phần Kết quả. */
+.quiz-type-filter + .quiz-type-filter {
+  margin-top: 24px;
+}
+
+.quiz-type-filter legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.quiz-type-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 2px solid var(--color-text);
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quiz-type-switch:focus-within {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.quiz-type-switch input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--color-text);
+  cursor: inherit;
+}
+
+.quiz-type-switch input:focus-visible {
+  outline: none;
+}
+
+/* Công tắc bị khoá: giữ màu chữ, không giảm opacity. */
+.quiz-type-switch:has(input:disabled) {
+  border-style: dashed;
+  background-color: #e4e6ec;
+  cursor: not-allowed;
+}
+
+.quiz-type-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.quiz-type-note {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ---------- Màn hình rất hẹp / ngang thấp ---------- */
+
+@media (max-width: 360px) {
+  .screen {
+    padding: 16px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .screen {
+    gap: 8px;
+    padding-block: 8px;
+  }
+
+  .number-numeral {
+    font-size: 120px;
+    line-height: 1;
+  }
+}
+
+/* ---------- Quiz: Điền số còn thiếu ---------- */
+
+/* Mỗi số nằm trong một ô vuông, ô to dần theo giá trị: mỗi phần tử tự đặt --n (1..10),
+   cạnh ô = --missing-unit × (9 + 0,7 × n), chữ = 55% cạnh ô. Với --missing-unit 6px: ô 58px
+   (số 1) tới 96px (số 10), mỗi số lớn hơn 1 thì cạnh dài thêm khoảng 4px. Trên màn hẹp --missing-unit nhỏ lại để 4 ô lớn nhất (7..10) vẫn vừa một hàng.
+   Dùng chung cho dãy số và thẻ đáp án (.match-card--sized). */
+.missing-quiz {
+  --missing-unit: min(6px, 1.15vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+}
+
+/* 4 số liên tiếp, chỉ hiện chữ số (không khung). Chân chữ thẳng hàng để thấy số to dần. */
+.missing-sequence {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+  /* Đủ cao cho ô lớn nhất (số 10) để dãy không nhảy khi đổi câu. */
+  min-height: calc(var(--missing-unit) * 16);
+}
+
+/* Đầu tàu 🚂 ở đầu dãy số, chân thẳng hàng với các ô. */
+.missing-locomotive {
+  flex: none;
+  font-size: calc(var(--missing-unit) * 11);
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Ô vuông chứa số: cạnh và cỡ chữ to dần theo giá trị; chân các ô thẳng hàng. */
+.missing-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: calc(var(--missing-unit) * (9 + var(--n, 4) * 0.7));
+  height: calc(var(--missing-unit) * (9 + var(--n, 4) * 0.7));
+  box-sizing: border-box;
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: calc(var(--missing-unit) * (9 + var(--n, 4) * 0.7) * 0.55);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Chỗ trống: ô nét đứt có dấu ?, kích thước cố định (như số 5) để không lộ đáp án.
+   Viền chuyển nét liền khi đang kéo thẻ, phóng to khi thẻ ở ngay trên. */
+.missing-slot {
+  --n: 5;
+  border-style: dashed;
+  background-color: rgba(255, 255, 255, 0.6);
+  color: #6b7080;
+  transition: transform var(--dur-fast), width var(--dur-fast),
+    height var(--dur-fast);
+}
+
+.missing-slot.is-active {
+  border-style: solid;
+}
+
+.missing-slot.is-over {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px var(--color-text);
+}
+
+/* Điền đúng: ô đổi sang kích thước của số (--n đặt inline), như các ô khác trong dãy. */
+.missing-slot.is-filled {
+  border-style: solid;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Thẻ đáp án: chân thẻ thẳng hàng, mỗi chỗ đủ cao cho thẻ lớn nhất.
+   Đặt trong một khay riêng (nền mờ, lõm vào, có đường kẻ nét đứt phía trên) để tách phần
+   đáp án khỏi dãy số câu hỏi. */
+.missing-cards {
+  position: relative;
+  align-items: flex-end;
+  gap: 16px;
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  padding: 16px 12px 20px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Đường kẻ chia câu hỏi và đáp án, nằm giữa dãy số và khay. */
+.missing-cards::before {
+  content: '';
+  position: absolute;
+  top: -18px;
+  left: 10%;
+  right: 10%;
+  border-top: 3px dashed rgba(31, 36, 48, 0.35);
+  pointer-events: none;
+}
+
+.missing-cards .match-card-slot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  /* Rộng đúng bằng thẻ của nó (--n đặt inline), nên khi thẻ đã được điền lên dãy số thì ô
+     vẫn giữ chỗ và các thẻ còn lại không dịch chuyển. */
+  width: calc(var(--missing-unit) * (9 + var(--n, 4) * 0.7));
+  height: calc(var(--missing-unit) * 16);
+}
+
+/* ---------- Quy tắc chung cho mọi nút: nổi lên khi bấm được ----------
+   - Bấm được: nút nổi (bóng đổ đặc phía dưới + bóng mờ), tạo cảm giác bấm được.
+   - Đang nhấn: nút lún xuống bằng đúng độ cao của bóng (dịch xuống + bóng thu nhỏ).
+   - Bị khóa: nút phẳng, không bóng, để bé thấy là không bấm được.
+   - Đang được chọn (tab hiện tại, số hiện tại, đáp án đúng): nút lõm vào (bóng bên trong).
+   Lún xuống dùng thuộc tính `translate` riêng, không đụng `transform` (hiệu ứng thu nhỏ khi
+   nhấn và chỉnh vị trí của các nút). Thẻ số kéo thả (.match-card) chỉ đổi bóng, không dịch:
+   thư viện kéo thả tự đặt vị trí cho thẻ. */
+.match-card,
+.answer-option,
+.control-button,
+.nav-button,
+.number-button,
+.done-next-button,
+.parent-button,
+.learn-screen .counting-object {
+  box-shadow: var(--btn-raised);
+  transition: transform var(--dur-fast), translate var(--dur-fast),
+    box-shadow var(--dur-fast), background-color var(--dur-fast),
+    border-color var(--dur-fast);
+}
+
+/* Nút ▶ sang câu tiếp theo to hơn nên nổi cao hơn. */
+.done-next-button {
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.3), 0 12px 18px rgba(0, 0, 0, 0.25);
+}
+
+.answer-option[data-pressed]:not(:disabled),
+.control-button[data-pressed]:not(:disabled),
+.nav-button[data-pressed]:not(.is-active),
+.number-button[data-pressed]:not(.is-current),
+.parent-button[data-pressed],
+.learn-screen .counting-object[data-pressed] {
+  translate: 0 3px;
+  box-shadow: var(--btn-pressed);
+}
+
+.done-next-button[data-pressed]:not([aria-disabled='true']) {
+  translate: 0 4px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3), 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.match-card:active {
+  box-shadow: var(--btn-pressed);
+}
+
+/* Bị khóa: phẳng, không bóng. */
+.control-button:disabled,
+.answer-option:disabled {
+  box-shadow: none;
+}
+
+/* Đang được chọn: lõm vào, viền màu chủ đạo, nền màu chủ đạo pha trong suốt. */
+.nav-button.is-active,
+.number-button.is-current {
+  translate: 0 3px;
+  box-shadow: var(--btn-sunken);
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+.match-card {
+  transition: box-shadow var(--dur-fast), scale var(--dur-fast);
+}
+
+.match-card.is-dragging {
+  scale: 1.15;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.18), 0 18px 22px rgba(0, 0, 0, 0.28);
+}
+
+/* Thẻ đáp án của Điền số còn thiếu: ô vuông to dần theo giá trị (--n), cùng kích thước với ô
+   của số đó trong dãy (xem .missing-number). Giữ khung, nền và bóng nổi của thẻ kéo được. */
+.match-card.match-card--sized {
+  width: calc(var(--missing-unit, 6px) * (9 + var(--n, 4) * 0.7));
+  height: calc(var(--missing-unit, 6px) * (9 + var(--n, 4) * 0.7));
+  border-radius: 12px;
+  font-size: calc(var(--missing-unit, 6px) * (9 + var(--n, 4) * 0.7) * 0.55);
+}
+
+/* ---------- Quiz: Bắt bóng số ---------- */
+
+/* Sân bóng: nền trời, bóng bay lên từ mép dưới ra khỏi mép trên rồi quay lại. Sân là
+   container nên bóng dùng đơn vị cqh (theo chiều cao sân) để tính quãng bay. */
+.balloon-field {
+  position: relative;
+  width: min(100%, 520px);
+  height: min(58vh, 460px);
+  min-height: 280px;
+  container-type: size;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(to bottom, #ffd6ea, #fff2f8);
+  box-shadow: inset 0 0 0 3px var(--color-text);
+}
+
+.balloon {
+  --size: clamp(64px, 20vw, 100px);
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--lane) * 1%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size);
+  height: calc(var(--size) * 1.2);
+  margin: 0 0 0 calc(var(--size) / -2);
+  padding: 0;
+  border: 0;
+  border-radius: 50% 50% 46% 46% / 55% 55% 45% 45%;
+  background-color: var(--balloon-color);
+  /* Bóng đổ bên trong cho thấy khối tròn. */
+  box-shadow: inset -8px -10px 0 rgba(0, 0, 0, 0.14);
+  color: #fff;
+  font-family: inherit;
+  font-size: calc(var(--size) * 0.5);
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  /* Chỉ dùng thuộc tính translate (chạy trên GPU), không đổi layout từng khung hình. */
+  animation: balloon-rise var(--dur) linear var(--delay) infinite;
+  transition: scale var(--dur-base), opacity var(--dur-base);
+}
+
+/* Nút thắt dưới quả bóng. */
+.balloon::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  width: 12px;
+  height: 10px;
+  margin-left: -6px;
+  background-color: var(--balloon-color);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.balloon:focus-visible {
+  outline: 4px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+.balloon:disabled {
+  color: #fff;
+  cursor: default;
+}
+
+@keyframes balloon-rise {
+  from {
+    translate: 0 100%;
+  }
+  to {
+    translate: 0 -100cqh;
+  }
+}
+
+/* Bắt đúng: các bóng đứng yên, quả đúng nở to rồi mờ đi. */
+.balloon-field.is-answered .balloon {
+  animation-play-state: paused;
+}
+
+.balloon.is-popped {
+  scale: 1.5;
+  opacity: 0;
+}
+
+/* ---------- Quiz: Lật thẻ ---------- */
+
+/* Lưới 3 cột × 2 hàng. Ở màn 320 px mỗi thẻ rộng 83 px, cả lưới 273 px. */
+.memory-grid {
+  --card: clamp(80px, 26vw, 120px);
+  display: grid;
+  grid-template-columns: repeat(3, var(--card));
+  grid-auto-rows: calc(var(--card) * 1.15);
+  gap: 12px;
+  justify-content: center;
+}
+
+.memory-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-family: inherit;
+  cursor: pointer;
+  perspective: 600px;
+  /* Thẻ biến mất thì mờ dần nhưng vẫn giữ chỗ trong lưới. */
+  transition: opacity 300ms;
+}
+
+.memory-card:focus-visible {
+  outline: 4px solid var(--color-text);
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+.memory-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 250ms;
+}
+
+.memory-card.is-open .memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 3px solid var(--color-text);
+  border-radius: 16px;
+  font-size: calc(var(--card) * 0.55);
+  font-weight: 800;
+  line-height: 1;
+  backface-visibility: hidden;
+  /* Bóng đổ như các nút đáp án khác. */
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.22), 0 9px 12px rgba(0, 0, 0, 0.14);
+}
+
+/* Mặt úp: nền màu chủ đạo (hồng) có dấu ?. */
+.memory-face--back {
+  background-color: var(--color-primary);
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Mặt trước: hiện số (hoặc icon sau này), quay sẵn 180° để lật ra đúng chiều. */
+.memory-face--front {
+  background-color: var(--color-surface);
+  transform: rotateY(180deg);
+}
+
+.memory-card.is-gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Quiz: Chia kẹo ---------- */
+
+.share-quiz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Hai bạn gấu cạnh nhau; mỗi cột là một ô nhận kẹo. Ở màn 320 px mỗi cột rộng khoảng 136 px. */
+.share-bears {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: min(100%, 400px);
+}
+
+.share-bear {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px 6px 6px;
+  border: 3px dashed transparent;
+  border-radius: 20px;
+  transition: border-color var(--dur-fast), background-color var(--dur-fast);
+}
+
+/* Đang kéo kẹo qua bạn gấu này. */
+.share-bear.is-over {
+  border-color: var(--color-text);
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Bảng số kẹo bạn gấu cần. */
+.share-sign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Đủ kẹo: bảng số chuyển màu xanh như đáp án đúng. */
+.share-bear.is-full .share-sign {
+  background-color: var(--color-selected);
+}
+
+.share-bear-button {
+  display: block;
+  /* Theo cả bề rộng và chiều cao màn hình, để màn thấp cũng không phải cuộn. */
+  width: clamp(56px, min(20vw, 12vh), 96px);
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.share-bear-button:focus-visible {
+  outline: 4px solid var(--color-text);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.share-bear-figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 80%;
+}
+
+/* Thả kẹo vào đĩa đã đủ: bạn gấu lắc đầu. */
+.share-bear-figure.is-shaking {
+  animation: bear-head-shake 0.6s ease-in-out;
+}
+
+@keyframes bear-head-shake {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  15% {
+    rotate: -14deg;
+  }
+  35% {
+    rotate: 14deg;
+  }
+  55% {
+    rotate: -10deg;
+  }
+  75% {
+    rotate: 8deg;
+  }
+}
+
+/* Đĩa: hình bầu dục, kẹo đã đặt xếp gọn bên trong (tối đa 5 viên). */
+.share-plate {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 52px;
+  padding: 4px 8px;
+  border: 3px solid var(--color-text);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+}
+
+.share-plate-candy {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+/* Bát kẹo: đống kẹo nằm trong lòng bát, số kẹo còn lại in chìm ở đáy bát.
+   Gọn để cả màn câu đố vừa một màn hình 320 × 568 không phải cuộn (tối đa 9 viên, 2 hàng). */
+.share-bowl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: min(100%, 400px);
+  padding: 8px 10px 6px;
+  border: 3px solid var(--color-text);
+  /* Miệng bát thẳng, đáy bát tròn. */
+  border-radius: 14px 14px 50% 50% / 14px 14px 40% 40%;
+  background: linear-gradient(to bottom, #ffe3b0, #ffc98a);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08), 0 4px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* Số kẹo còn lại: in chìm ở đáy bát, chỉ để nhìn (không chạm được). */
+.share-bowl-count {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  color: #c47a2c;
+  /* Hiệu ứng khắc chìm: sáng phía dưới, tối phía trên. */
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), 0 -1px 0 rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Đống kẹo trong bát; mỗi viên một ô cố định. */
+.share-pile {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+}
+
+/* Viên kẹo đã chia: còn hiện mờ tại chỗ cũ để thấy tổng số kẹo, không kéo được.
+   Đặt chồng lên ô (absolute): lúc thả, thư viện kéo thả còn giữ một bản sao tạm của viên kẹo
+   trong ô thêm khoảng 0,25 giây; nếu xếp nối tiếp, viên mờ bị đẩy xuống dưới bản sao rồi
+   nhảy lên khi bản sao bị xóa. */
+.candy-ghost {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  opacity: 0.25;
+  filter: grayscale(0.6);
+  pointer-events: none;
+}
+
+.candy-ghost .candy-glyph {
+  font-size: 30px;
+}
+
+/* Ô của mỗi viên kẹo: 48 px (đủ lớn để chạm); 9 viên xếp tối đa 2 hàng ở màn 320 px. */
+.candy-slot {
+  position: relative;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+}
+
+.candy-piece {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: grab;
+  /* Không cuộn hay chọn khi kéo bằng cảm ứng. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  /* Bóng đổ theo hình viên kẹo (ảnh trong suốt) để trông như nhấc lên được. */
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.22));
+  transition: scale var(--dur-fast), filter var(--dur-fast);
+}
+
+.candy-piece.is-dragging {
+  cursor: grabbing;
+  scale: 1.2;
+  filter: drop-shadow(0 10px 6px rgba(0, 0, 0, 0.3));
+}
+
+.candy-piece:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.candy-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.candy-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 1.6em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.share-plate-candy .candy-glyph {
+  font-size: 20px;
+}
+
+.candy-piece .candy-glyph {
+  font-size: 30px;
+}
