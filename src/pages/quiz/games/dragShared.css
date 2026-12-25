@@ -1,0 +1,75 @@
+/* Thẻ số kéo được, dùng chung cho Ghép số và Điền số còn thiếu. */
+
+.match-slot,
+.match-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.match-cards {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.match-card {
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  border: 3px solid var(--color-text);
+  background-color: var(--color-surface);
+  cursor: grab;
+  /* Không cuộn hay chọn chữ khi kéo bằng cảm ứng. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.match-card:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.match-card.is-dragging {
+  cursor: grabbing;
+}
+
+/* Ô cố định của mỗi thẻ: giữ nguyên bố cục hàng thẻ khi thẻ được ghép hoặc đang kéo. */
+.match-card-slot {
+  position: relative;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+}
+
+
+/* Thẻ nổi như các nút (xem quy tắc chung trong styles/base.css), nhưng chỉ đổi bóng, không
+   dịch: thư viện kéo thả tự đặt vị trí cho thẻ. */
+.match-card {
+  box-shadow: var(--btn-raised);
+  transition:
+    box-shadow var(--dur-fast),
+    scale var(--dur-fast);
+}
+
+.match-card:active {
+  box-shadow: var(--btn-pressed);
+}
+
+.match-card.is-dragging {
+  scale: 1.15;
+  box-shadow:
+    0 10px 0 rgba(0, 0, 0, 0.18),
+    0 18px 22px rgba(0, 0, 0, 0.28);
+}

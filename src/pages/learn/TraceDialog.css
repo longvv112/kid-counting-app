@@ -1,0 +1,39 @@
+/* Bảng tô số của màn Học: phủ toàn màn hình, nền mờ; khung giữa màn có hàng nút và bảng tô.
+   Pháo hoa (.fireworks, z-index 110) bay phía trên. */
+
+.trace-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+.trace-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(100%, 560px);
+  max-height: 100%;
+  padding: 16px;
+  border: 3px solid var(--color-text);
+  border-radius: 24px;
+  background-color: var(--screen-bg, var(--color-surface));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+.trace-toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.trace-tool {
+  min-width: 64px;
+  min-height: 56px;
+  font-size: 28px;
+}

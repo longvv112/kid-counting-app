@@ -1,0 +1,124 @@
+/* Bảng tô số: khung trắng bo góc, chữ số mờ, nét mực màu chủ đạo. */
+
+.trace-pad {
+  /* Rộng theo màn hình nhưng không cao quá 56% màn hình; --trace-ratio = rộng / cao. */
+  width: min(100%, calc(56vh * var(--trace-ratio)), var(--trace-max));
+  aspect-ratio: var(--trace-ratio);
+  border: 3px solid var(--color-text);
+  border-radius: 24px;
+  background-color: var(--color-surface);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.trace-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Không cuộn, zoom hay bôi đen khi tô. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: crosshair;
+}
+
+.trace-pad.is-demo .trace-svg {
+  cursor: default;
+}
+
+.trace-guide,
+.trace-center,
+.trace-done,
+.trace-ink,
+.trace-demo {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Chữ số mờ: dày bằng vùng được phép tô. */
+.trace-guide {
+  stroke: #efe6ee;
+  stroke-width: 26;
+}
+
+/* Đường chấm ở giữa nét. */
+.trace-center {
+  stroke: #b8aab6;
+  stroke-width: 2.5;
+  stroke-dasharray: 0.1 7;
+}
+
+.trace-done,
+.trace-ink,
+.trace-demo {
+  stroke: var(--color-primary);
+  stroke-width: 15;
+}
+
+.trace-ink--fading {
+  stroke: #9a9fad;
+  animation: trace-fade 500ms ease-out forwards;
+}
+
+@keyframes trace-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+.trace-arrow {
+  fill: #6b7080;
+}
+
+/* Chấm xanh ở chỗ đặt tay, có số thứ tự nét. Nhấp nháy nhẹ để bé biết bắt đầu ở đâu. */
+.trace-start circle {
+  fill: #2ecc71;
+  stroke: #fff;
+  stroke-width: 3;
+  animation: trace-pulse 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.trace-start text {
+  fill: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+/* Bé đặt tay sai chỗ: chấm xanh nảy lên một lần. */
+.trace-start.is-nudged circle {
+  animation:
+    trace-nudge 400ms ease-out,
+    trace-pulse 1.4s ease-in-out 400ms infinite;
+}
+
+@keyframes trace-pulse {
+  50% {
+    scale: 1.15;
+  }
+}
+
+@keyframes trace-nudge {
+  40% {
+    scale: 1.6;
+  }
+}
+
+/* Bút viết mẫu: pathLength = 1 nên dasharray/dashoffset 1 là cả nét. */
+.trace-demo {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation-name: trace-draw;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes trace-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

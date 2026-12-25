@@ -1,0 +1,103 @@
+/* ---------- Quiz: Ghép số (kéo thả) ---------- */
+
+.match-quiz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.match-groups {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Ô số bên trái, lưới đồ vật bên phải. */
+.match-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  transition:
+    transform var(--dur-fast),
+    box-shadow var(--dur-fast);
+}
+
+/* Thẻ đang được kéo qua nhóm này. */
+.match-group.is-over {
+  transform: scale(1.03);
+  box-shadow: 0 0 0 4px var(--color-text);
+}
+
+.match-grid-wrap {
+  container-type: inline-size;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Nhóm đồ vật (lưới 5 cột). */
+.group-cell {
+  width: 100%;
+  max-width: 318px;
+  min-width: 0;
+}
+
+.group-grid {
+  /* Cạnh mỗi ô theo bề rộng khung chứa (.match-grid-wrap). */
+  --s: calc((100cqw - 16px) / 5);
+  display: grid;
+  grid-template-columns: repeat(5, var(--s));
+  grid-auto-rows: var(--s);
+  gap: 4px;
+  justify-content: center;
+}
+
+.group-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* font-size dùng cho ký tự emoji dự phòng khi ảnh tĩnh lỗi. */
+  font-size: calc(var(--s) * 0.6);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.group-emoji .emoji-figure {
+  width: 85%;
+  height: 85%;
+}
+
+.match-slot {
+  border: 3px dashed var(--color-text);
+}
+
+.match-group.is-matched .match-slot {
+  border-style: solid;
+  background-color: var(--screen-bg, transparent);
+}
+
+@media (min-width: 600px) {
+  .match-groups {
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .match-groups .group-cell {
+    flex: 1 1 0;
+  }
+
+  .match-group {
+    height: 100%;
+    box-sizing: border-box;
+  }
+}

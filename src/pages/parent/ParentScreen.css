@@ -1,0 +1,178 @@
+/* ---------- Khu vực phụ huynh ---------- */
+
+.parent-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  min-width: 0;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.parent-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 2px solid var(--color-text);
+}
+
+.parent-bar h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.parent-bar h1:focus {
+  outline: none;
+}
+
+.parent-bar h1:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.parent-done {
+  font-size: 18px;
+}
+
+.parent-content {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Kết quả đúng/sai cho phụ huynh. */
+.parent-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.parent-score h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Bảng đúng/sai theo từng loại câu đố, dòng cuối là tổng. */
+.parent-score-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+
+.parent-score-table th,
+.parent-score-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #c9ccd6;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.parent-score-table th[scope="row"],
+.parent-score-table thead th:first-child {
+  text-align: left;
+  white-space: normal;
+  font-weight: 600;
+}
+
+.parent-score-table thead th {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.parent-score-table td {
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.parent-score-table tfoot th,
+.parent-score-table tfoot td {
+  border-top: 2px solid var(--color-text);
+  border-bottom: 0;
+  font-weight: 800;
+}
+
+.parent-score-reset {
+  font-size: 18px;
+}
+
+.quiz-type-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Nhóm "Âm thanh" và nhóm "Loại câu đố" cách nhau như phần Kết quả. */
+.quiz-type-filter + .quiz-type-filter {
+  margin-top: 24px;
+}
+
+.quiz-type-filter legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.quiz-type-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 2px solid var(--color-text);
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quiz-type-switch:focus-within {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.quiz-type-switch input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--color-text);
+  cursor: inherit;
+}
+
+.quiz-type-switch input:focus-visible {
+  outline: none;
+}
+
+/* Công tắc bị khoá: giữ màu chữ, không giảm opacity. */
+.quiz-type-switch:has(input:disabled) {
+  border-style: dashed;
+  background-color: #E4E6EC;
+  cursor: not-allowed;
+}
+
+.quiz-type-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.quiz-type-note {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}

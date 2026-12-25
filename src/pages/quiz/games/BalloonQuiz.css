@@ -1,0 +1,88 @@
+/* ---------- Quiz: Bắt bóng số ---------- */
+
+/* Sân bóng: nền trời, bóng bay lên từ mép dưới ra khỏi mép trên rồi quay lại. Sân là
+   container nên bóng dùng đơn vị cqh (theo chiều cao sân) để tính quãng bay. */
+.balloon-field {
+  position: relative;
+  width: min(100%, 520px);
+  height: min(58vh, 460px);
+  min-height: 280px;
+  container-type: size;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(to bottom, #ffd6ea, #fff2f8);
+  box-shadow: inset 0 0 0 3px var(--color-text);
+}
+
+.balloon {
+  --size: clamp(64px, 20vw, 100px);
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--lane) * 1%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size);
+  height: calc(var(--size) * 1.2);
+  margin: 0 0 0 calc(var(--size) / -2);
+  padding: 0;
+  border: 0;
+  border-radius: 50% 50% 46% 46% / 55% 55% 45% 45%;
+  background-color: var(--balloon-color);
+  /* Bóng đổ bên trong cho thấy khối tròn. */
+  box-shadow: inset -8px -10px 0 rgba(0, 0, 0, 0.14);
+  color: #fff;
+  font-family: inherit;
+  font-size: calc(var(--size) * 0.5);
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  /* Chỉ dùng thuộc tính translate (chạy trên GPU), không đổi layout từng khung hình. */
+  animation: balloon-rise var(--dur) linear var(--delay) infinite;
+  transition:
+    scale var(--dur-base),
+    opacity var(--dur-base);
+}
+
+/* Nút thắt dưới quả bóng. */
+.balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  width: 12px;
+  height: 10px;
+  margin-left: -6px;
+  background-color: var(--balloon-color);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.balloon:focus-visible {
+  outline: 4px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+.balloon:disabled {
+  color: #fff;
+  cursor: default;
+}
+
+@keyframes balloon-rise {
+  from {
+    translate: 0 100%;
+  }
+  to {
+    translate: 0 -100cqh;
+  }
+}
+
+/* Bắt đúng: các bóng đứng yên, quả đúng nở to rồi mờ đi. */
+.balloon-field.is-answered .balloon {
+  animation-play-state: paused;
+}
+
+.balloon.is-popped {
+  scale: 1.5;
+  opacity: 0;
+}
