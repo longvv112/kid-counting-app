@@ -1,0 +1,79 @@
+/* ---------- Lớp phủ khi trả lời đúng cả câu ---------- */
+
+.done-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  /* Nền mờ để vẫn thấy đồ vật đang chuyển động phía sau. */
+  background-color: rgba(0, 0, 0, 0.35);
+  /* Chỉ nút ▶ bấm được; chạm ra ngoài nút không làm gì. */
+  touch-action: manipulation;
+}
+
+.done-next-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  margin: 0;
+  padding: 0;
+  border: 4px solid var(--color-text);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 52px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform var(--dur-fast);
+}
+
+.done-next-button[data-pressed] {
+  transform: scale(0.94);
+}
+
+.done-next-button:focus-visible {
+  outline: 4px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+/* Màn thấp (điện thoại nằm ngang): thu nhỏ để vẫn vừa một màn hình. */
+@media (max-height: 420px) {
+  .done-overlay {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .done-next-button {
+    width: 88px;
+    height: 88px;
+    font-size: 40px;
+  }
+}
+
+
+/* Nút ▶ nổi như các nút khác (xem quy tắc chung trong styles/base.css), to hơn nên nổi cao hơn. */
+.done-next-button {
+  box-shadow:
+    0 7px 0 rgba(0, 0, 0, 0.3),
+    0 12px 18px rgba(0, 0, 0, 0.25);
+  transition:
+    transform var(--dur-fast),
+    translate var(--dur-fast),
+    box-shadow var(--dur-fast),
+    background-color var(--dur-fast),
+    border-color var(--dur-fast);
+}
+
+.done-next-button[data-pressed]:not([aria-disabled="true"]) {
+  translate: 0 4px;
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.3),
+    0 4px 6px rgba(0, 0, 0, 0.2);
+}

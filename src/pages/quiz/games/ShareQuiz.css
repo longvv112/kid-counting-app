@@ -1,0 +1,262 @@
+/* ---------- Quiz: Chia kẹo ---------- */
+
+.share-quiz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Hai bạn gấu cạnh nhau; mỗi cột là một ô nhận kẹo. Ở màn 320 px mỗi cột rộng khoảng 136 px. */
+.share-bears {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: min(100%, 400px);
+}
+
+.share-bear {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px 6px 6px;
+  border: 3px dashed transparent;
+  border-radius: 20px;
+  transition:
+    border-color var(--dur-fast),
+    background-color var(--dur-fast);
+}
+
+/* Đang kéo kẹo qua bạn gấu này. */
+.share-bear.is-over {
+  border-color: var(--color-text);
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Bảng số kẹo bạn gấu cần. */
+.share-sign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Đủ kẹo: bảng số chuyển màu xanh như đáp án đúng. */
+.share-bear.is-full .share-sign {
+  background-color: var(--color-selected);
+}
+
+.share-bear-button {
+  display: block;
+  /* Theo cả bề rộng và chiều cao màn hình, để màn thấp cũng không phải cuộn. */
+  width: clamp(56px, min(20vw, 12vh), 96px);
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.share-bear-button:focus-visible {
+  outline: 4px solid var(--color-text);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.share-bear-figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 80%;
+}
+
+/* Thả kẹo vào đĩa đã đủ: bạn gấu lắc đầu. */
+.share-bear-figure.is-shaking {
+  animation: bear-head-shake 0.6s ease-in-out;
+}
+
+@keyframes bear-head-shake {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  15% {
+    rotate: -14deg;
+  }
+  35% {
+    rotate: 14deg;
+  }
+  55% {
+    rotate: -10deg;
+  }
+  75% {
+    rotate: 8deg;
+  }
+}
+
+/* Đĩa: hình bầu dục, kẹo đã đặt xếp gọn bên trong (tối đa 5 viên). */
+.share-plate {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 52px;
+  padding: 4px 8px;
+  border: 3px solid var(--color-text);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+}
+
+.share-plate-candy {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+/* Bát kẹo: đống kẹo nằm trong lòng bát, số kẹo còn lại in chìm ở đáy bát.
+   Gọn để cả màn câu đố vừa một màn hình 320 × 568 không phải cuộn (tối đa 9 viên, 2 hàng). */
+.share-bowl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: min(100%, 400px);
+  padding: 8px 10px 6px;
+  border: 3px solid var(--color-text);
+  /* Miệng bát thẳng, đáy bát tròn. */
+  border-radius: 14px 14px 50% 50% / 14px 14px 40% 40%;
+  background: linear-gradient(to bottom, #ffe3b0, #ffc98a);
+  box-shadow:
+    inset 0 -6px 0 rgba(0, 0, 0, 0.08),
+    0 4px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* Số kẹo còn lại: in chìm ở đáy bát, chỉ để nhìn (không chạm được). */
+.share-bowl-count {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  color: #c47a2c;
+  /* Hiệu ứng khắc chìm: sáng phía dưới, tối phía trên. */
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7),
+    0 -1px 0 rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Đống kẹo trong bát; mỗi viên một ô cố định. */
+.share-pile {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+}
+
+/* Viên kẹo đã chia: còn hiện mờ tại chỗ cũ để thấy tổng số kẹo, không kéo được.
+   Đặt chồng lên ô (absolute): lúc thả, thư viện kéo thả còn giữ một bản sao tạm của viên kẹo
+   trong ô thêm khoảng 0,25 giây; nếu xếp nối tiếp, viên mờ bị đẩy xuống dưới bản sao rồi
+   nhảy lên khi bản sao bị xóa. */
+.candy-ghost {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  opacity: 0.25;
+  filter: grayscale(0.6);
+  pointer-events: none;
+}
+
+.candy-ghost .candy-glyph {
+  font-size: 30px;
+}
+
+/* Ô của mỗi viên kẹo: 48 px (đủ lớn để chạm); 9 viên xếp tối đa 2 hàng ở màn 320 px. */
+.candy-slot {
+  position: relative;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+}
+
+.candy-piece {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: grab;
+  /* Không cuộn hay chọn khi kéo bằng cảm ứng. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  /* Bóng đổ theo hình viên kẹo (ảnh trong suốt) để trông như nhấc lên được. */
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.22));
+  transition:
+    scale var(--dur-fast),
+    filter var(--dur-fast);
+}
+
+.candy-piece.is-dragging {
+  cursor: grabbing;
+  scale: 1.2;
+  filter: drop-shadow(0 10px 6px rgba(0, 0, 0, 0.3));
+}
+
+.candy-piece:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.candy-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.candy-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 1.6em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.share-plate-candy .candy-glyph {
+  font-size: 20px;
+}
+
+.candy-piece .candy-glyph {
+  font-size: 30px;
+}

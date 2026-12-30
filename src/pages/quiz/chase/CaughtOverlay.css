@@ -1,0 +1,146 @@
+/* Màn "hết lượt chơi" khi chó sói bắt được cô bé. Cao hơn menu (z-index 200) và lớp phủ ▶ (100).
+   Hoạt ảnh dùng các thuộc tính riêng (translate, scale, rotate) nên các animation không giẫm lên
+   nhau: sói chạy tới (translate), vồ (scale), nhắm mắt; cô bé run (rotate), biến mất (scale, opacity). */
+
+.caught-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 16px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, rgba(70, 30, 80, 0.88), rgba(25, 10, 35, 0.95));
+  animation: caught-dim 400ms ease-out;
+}
+
+@keyframes caught-dim {
+  from {
+    opacity: 0;
+  }
+}
+
+.caught-stage {
+  position: relative;
+  width: min(86vw, 340px);
+  height: min(36vh, 190px);
+}
+
+.caught-girl,
+.caught-wolf {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+}
+
+.caught-girl {
+  width: 110px;
+  height: 110px;
+  margin-left: -55px;
+  /* Run sợ trong lúc sói chạy tới (7 × 0,12 s), rồi bị bắt: thu nhỏ và biến mất. */
+  animation:
+    caught-scared 120ms ease-in-out 0s 7 alternate,
+    caught-vanish 450ms ease-in 950ms forwards;
+}
+
+.caught-wolf {
+  width: 150px;
+  height: 150px;
+  margin-left: -75px;
+  /* Chạy tới trong 0,9 s, rồi vồ hai lần. */
+  animation:
+    caught-run 900ms cubic-bezier(0.5, 0, 0.9, 0.6) both,
+    caught-chomp 700ms ease-in-out 900ms both;
+}
+
+/* Sói ngủ: nhắm mắt sau khi vồ xong. */
+.caught-wolf .wolf-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: caught-eye-close 250ms ease-in 2100ms forwards;
+}
+
+.caught-zzz {
+  position: absolute;
+  top: 0;
+  right: 8%;
+  font-size: 40px;
+  line-height: 1;
+  opacity: 0;
+  animation: caught-zzz 1600ms ease-out 2100ms infinite;
+}
+
+@keyframes caught-run {
+  from {
+    translate: -100vw 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes caught-chomp {
+  25% {
+    scale: 1.22;
+  }
+  50% {
+    scale: 1;
+  }
+  75% {
+    scale: 1.18;
+  }
+}
+
+@keyframes caught-scared {
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 6deg;
+  }
+}
+
+@keyframes caught-vanish {
+  to {
+    scale: 0.4;
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+
+@keyframes caught-eye-close {
+  to {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes caught-zzz {
+  0% {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 14px -22px;
+  }
+}
+
+/* Nút 🔄 chơi lại (giữ 3 giây rồi tải lại trang): nền đầy dần theo thời gian giữ (--hold do
+   HoldButton đặt). */
+.caught-restart {
+  min-width: 64px;
+  min-height: 64px;
+  padding: 8px;
+  font-size: 28px;
+  background: conic-gradient(var(--color-primary-soft) var(--hold, 0deg), var(--color-surface) 0);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}

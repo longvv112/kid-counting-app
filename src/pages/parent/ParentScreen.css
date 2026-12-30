@@ -1,0 +1,250 @@
+/* ---------- Khu vực phụ huynh ---------- */
+
+.parent-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  min-width: 0;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.parent-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 2px solid var(--color-text);
+}
+
+.parent-bar h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.parent-bar h1:focus {
+  outline: none;
+}
+
+.parent-bar h1:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.parent-done {
+  font-size: 18px;
+}
+
+.parent-content {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ---------- Các mục có thể thu gọn (ParentSection) ----------
+   Mỗi mục là một thẻ viền đậm; tiêu đề bấm được để mở/đóng, có mũi tên xoay theo trạng thái. Khi
+   thu gọn, tiêu đề hiện thêm dòng tóm tắt giá trị hiện tại. */
+
+.parent-section {
+  border: 2px solid var(--color-text);
+  border-radius: 16px;
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.parent-section + .parent-section {
+  margin-top: 12px;
+}
+
+.parent-section-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 14px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.parent-section-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Mũi tên: chỉ sang phải khi đóng, xuống dưới khi mở. */
+.parent-section-summary::after {
+  content: '▾';
+  flex: none;
+  font-size: 18px;
+  rotate: -90deg;
+  transition: rotate var(--dur-fast);
+}
+
+.parent-section[open] > .parent-section-summary::after {
+  rotate: 0deg;
+}
+
+.parent-section-summary:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: -5px;
+}
+
+.parent-section-icon {
+  flex: none;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.parent-section-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.parent-section-hint {
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7080;
+  white-space: nowrap;
+}
+
+/* Mở ra thì nội dung đã cho biết giá trị, không cần dòng tóm tắt. */
+.parent-section[open] .parent-section-hint {
+  display: none;
+}
+
+.parent-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  border-top: 2px solid #e4e6ec;
+}
+
+/* Bảng đúng/sai theo từng loại câu đố, dòng cuối là tổng. */
+.parent-score-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+
+.parent-score-table th,
+.parent-score-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #c9ccd6;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.parent-score-table th[scope='row'],
+.parent-score-table thead th:first-child {
+  text-align: left;
+  white-space: normal;
+  font-weight: 600;
+}
+
+.parent-score-table thead th {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.parent-score-table td {
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.parent-score-table tfoot th,
+.parent-score-table tfoot td {
+  border-top: 2px solid var(--color-text);
+  border-bottom: 0;
+  font-weight: 800;
+}
+
+/* Lượt chơi hiện tại của trò cô bé quàng khăn đỏ (số câu, không phải số lần chọn). */
+.parent-score-session {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.parent-score-reset {
+  align-self: flex-start;
+  font-size: 18px;
+}
+
+/* Các mức "số câu đúng cần đạt": xếp ngang, tự xuống dòng. */
+.chase-goal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chase-goal-option {
+  flex: 1 1 140px;
+}
+
+.chase-goal-eta {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7080;
+}
+
+.quiz-type-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 2px solid var(--color-text);
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quiz-type-switch:focus-within {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.quiz-type-switch input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--color-text);
+  cursor: inherit;
+}
+
+.quiz-type-switch input:focus-visible {
+  outline: none;
+}
+
+/* Công tắc bị khoá: giữ màu chữ, không giảm opacity. */
+.quiz-type-switch:has(input:disabled) {
+  border-style: dashed;
+  background-color: #e4e6ec;
+  cursor: not-allowed;
+}
+
+.quiz-type-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.quiz-type-note {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}

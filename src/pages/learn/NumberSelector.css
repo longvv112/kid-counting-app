@@ -1,0 +1,14 @@
+/* ---------- Chọn số ---------- */
+
+.number-selector {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.number-button {
+  padding: 8px;
+  min-width: 48px;
+}

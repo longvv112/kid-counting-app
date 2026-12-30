@@ -1,0 +1,113 @@
+/* ---------- Lưới đối tượng đếm ---------- */
+
+.counting-grid {
+  --obj-size: clamp(48px, min(14vw, 12vh), 96px);
+  display: grid;
+  grid-template-columns: repeat(5, var(--obj-size));
+  grid-auto-flow: row;
+  grid-auto-rows: var(--obj-size);
+  gap: 8px;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.counting-object {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--obj-size);
+  height: var(--obj-size);
+  min-width: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast),
+    border-color var(--dur-fast);
+}
+
+.object-emoji,
+.object-placeholder {
+  display: block;
+  /* font-size dùng cho ký tự emoji dự phòng khi ảnh tĩnh lỗi. */
+  font-size: calc(var(--obj-size) * 0.6);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Ảnh tĩnh chiếm 70% ô (Requirement 1.2: ít nhất 60%). */
+.object-emoji {
+  width: 70%;
+  aspect-ratio: 1;
+}
+
+/* ---------- Tranh của câu đếm (Count_Quiz) ---------- */
+
+/* Khung vuông 4×4 ô (logic/sceneLayout.ts). Ở màn 320 px khung rộng 288 px,
+   mỗi ô 72 px, nút nhỏ nhất 68% ô ≈ 49 px. 55vh giữ đủ chỗ cho nút đáp án trên màn thấp. */
+.scene-frame {
+  position: relative;
+  width: min(100%, 440px, max(288px, 55vh));
+  aspect-ratio: 1;
+  border-radius: 24px;
+  /* Viền bằng box-shadow để không thu nhỏ vùng đặt đồ vật (vị trí tính theo % khung). */
+  box-shadow: inset 0 0 0 3px var(--color-text);
+  /* Trời xanh phía trên, cỏ xanh phía dưới. */
+  background: linear-gradient(
+    to bottom,
+    #ffc9e2 0%,
+    #fff0f7 52%,
+    #9fdc84 52%,
+    #6fbf5a 100%
+  );
+  container-type: inline-size;
+}
+
+.scene-object {
+  position: absolute;
+  min-width: 0;
+  min-height: 0;
+  background-color: transparent;
+}
+
+.scene-tilt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.scene-object .object-emoji,
+.scene-object .object-placeholder {
+  width: 85%;
+  /* Ký tự dự phòng: khoảng 60% cạnh nút (nút lớn nhất 20% khung). */
+  font-size: 11cqw;
+}
+
+.object-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background-color: var(--color-try-again);
+  color: var(--color-text);
+  font-weight: 800;
+}
+
+/* Viền + phóng to khi đã chọn. */
+.counting-object.is-highlighted {
+  border-color: var(--color-text);
+  transform: scale(1.1);
+}
+
+.counting-object.is-highlighted[data-pressed] {
+  transform: scale(1.04);
+}

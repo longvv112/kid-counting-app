@@ -1,0 +1,36 @@
+/* Màn Học: số lớn và hàng nút điều khiển. */
+
+/* ---------- Số và chữ ---------- */
+
+.number-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.number-numeral {
+  font-size: 120px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+/* ---------- Nút điều khiển ---------- */
+
+.learn-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+
+/* Màn ngang thấp. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .number-numeral {
+    font-size: 120px;
+    line-height: 1;
+  }
+}

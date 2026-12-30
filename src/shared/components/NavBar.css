@@ -1,0 +1,98 @@
+/* ---------- Thanh điều hướng ---------- */
+
+/* Nút chỉ có biểu tượng: làm to cho trẻ dễ nhận ra. */
+.nav-button {
+  font-size: 28px;
+  min-width: 56px;
+}
+
+/* Nút ☰: nhỏ và trong suốt (không nền, không viền, không bóng) để không chiếm sự chú ý của bé; chỉ
+   còn biểu tượng, có quầng sáng nhạt quanh nét để vẫn đọc được trên mọi nền. Các trạng thái ấn và
+   đang mở của nút dùng chung (base.css) được ghi đè ở đây. */
+.nav-button.nav-toggle {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 4px;
+  border-color: transparent;
+  /* Trong suốt; nền chỉ tô dần màu chủ đạo theo thời gian giữ (--hold do HoldButton đặt). */
+  background: conic-gradient(
+    var(--color-primary-soft) var(--hold, 0deg),
+    transparent 0
+  );
+  box-shadow: none;
+  font-size: 22px;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.95);
+  /* Giữ lâu không bị cuộn trang, bôi đen hay hiện menu của hệ thống. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Đang ấn: thu nhỏ nhẹ, không lún xuống. */
+.nav-button.nav-toggle[data-pressed]:not(.is-active) {
+  translate: none;
+  box-shadow: none;
+  transform: scale(0.88);
+}
+
+/* Menu đang mở: chỉ tô nhẹ màu chủ đạo phía sau biểu tượng. */
+.nav-button.nav-toggle.is-active {
+  translate: none;
+  border-color: transparent;
+  background-color: var(--color-primary-soft);
+  box-shadow: none;
+}
+
+/* Nút ☰ nổi ở góc dưới bên trái (không có thanh header; nút ⏭️ bỏ qua ở góc dưới bên phải) và
+   menu thả xuống phía trên nút. Độ cao lớp 60: trên nút ⏭️ (50) nhưng dưới lớp phủ ▶ và bảng tô
+   số (100), nên khi chúng hiện ra thì bé không bấm vào menu được. Cách mép bằng vùng an toàn
+   (tai thỏ, thanh home). */
+.nav-menu-root {
+  position: fixed;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  left: calc(8px + env(safe-area-inset-left, 0px));
+  z-index: 60;
+}
+
+.nav-menu {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 200px;
+  padding: 12px;
+  border: 2px solid var(--color-text);
+  border-radius: 16px;
+  background-color: var(--color-surface);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  animation: nav-menu-in var(--dur-fast) ease-out;
+}
+
+@keyframes nav-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.nav-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+.nav-menu-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.nav-menu-label {
+  font-size: 20px;
+}

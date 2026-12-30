@@ -1,0 +1,159 @@
+/* Màn kết thúc lượt chơi khi cô bé về tới nhà bà. Cao hơn menu (z-index 200) và lớp phủ ▶ (100),
+   dưới màn "hết lượt" khi bị sói bắt (300) nhưng hai màn này không bao giờ cùng xuất hiện. Pháo
+   hoa (z-index 260, animations.css) bay phía trên màn này. */
+
+.home-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 16px;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #3b2a63, #1f1440);
+  animation: home-dim 500ms ease-out;
+}
+
+@keyframes home-dim {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Sân khấu: sói ngủ, cô bé và ngôi nhà đứng cạnh nhau, chân thẳng hàng ở đáy. */
+.home-stage {
+  position: relative;
+  width: min(90vw, 320px);
+  height: min(46vw, 180px);
+  margin-top: 40px;
+}
+
+.home-moon {
+  position: absolute;
+  top: -44px;
+  right: 6%;
+  font-size: 40px;
+  line-height: 1;
+  filter: drop-shadow(0 0 10px rgba(255, 240, 180, 0.7));
+}
+
+.home-wolf,
+.home-girl,
+.home-house {
+  position: absolute;
+  bottom: 0;
+  aspect-ratio: 1;
+}
+
+.home-wolf {
+  left: 0;
+  width: 19%;
+  transform-origin: 50% 100%;
+  /* Thở nhẹ khi ngủ. */
+  animation: home-breathe 2200ms ease-in-out infinite alternate;
+}
+
+@keyframes home-breathe {
+  to {
+    scale: 1.05;
+  }
+}
+
+/* Sói ngủ say: nhắm mắt. */
+.home-wolf .wolf-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(0.12);
+}
+
+.home-zzz {
+  position: absolute;
+  left: 8%;
+  bottom: 18%;
+  font-size: 28px;
+  line-height: 1;
+  opacity: 0;
+  animation: home-zzz 1800ms ease-out 600ms infinite;
+}
+
+/* Cô bé đứng cạnh nhà, rồi nhảy một vòng cung vào nhà (lúc cửa mở), thu nhỏ và biến mất. Dịch
+   chuyển tính theo % kích thước của chính cô bé (hình vuông): tâm ngôi nhà cách tâm cô bé khoảng
+   172% bề rộng cô bé. */
+.home-girl {
+  left: 23%;
+  width: 24%;
+  animation: home-enter 700ms ease-in 1100ms both;
+}
+
+@keyframes home-enter {
+  0% {
+    translate: 0 0;
+    scale: 1;
+    opacity: 1;
+  }
+  50% {
+    translate: 86% -85%;
+    scale: 0.95;
+    opacity: 1;
+  }
+  100% {
+    translate: 172% -5%;
+    scale: 0.2;
+    opacity: 0;
+  }
+}
+
+.home-house {
+  right: 0;
+  width: 46%;
+}
+
+/* Lottie của ngôi nhà (xem ChaseTrack.css) phủ kín khung. */
+.home-house .chase-house-anim {
+  position: absolute;
+  inset: 0;
+}
+
+.home-house .chase-house-anim svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@keyframes home-zzz {
+  0% {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 12px -20px;
+  }
+}
+
+/* Nút 🔄 chơi lại (giữ 3 giây rồi tải lại trang): hiện ra sau khi cô bé đã vào nhà (không bấm được
+   trước đó). Nền đầy dần theo thời gian giữ (--hold do HoldButton đặt). */
+.home-restart {
+  min-width: 64px;
+  min-height: 64px;
+  padding: 8px;
+  font-size: 28px;
+  background: conic-gradient(var(--color-primary-soft) var(--hold, 0deg), var(--color-surface) 0);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  animation: home-appear 600ms ease-out 2400ms both;
+}
+
+@keyframes home-appear {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

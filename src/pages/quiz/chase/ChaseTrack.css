@@ -1,0 +1,211 @@
+/* Đường chạy của cô bé quàng khăn đỏ và chó sói (đầu màn Chơi). */
+
+/* Khung cảnh: trời hồng nhạt phía trên, bãi cỏ phía dưới (giống tranh của câu Đếm đồ vật); con
+   đường đất (.chase-road) chạy ngang phía dưới, hàng cây mờ ở xa. Sói, cô bé và nhà bà đứng
+   thẳng hàng theo mép dưới của con đường. */
+.chase-track {
+  --wolf-w: 50px;
+  --girl-w: 36px;
+  --house-w: 50px;
+  --edge: 8px;
+  /* Con đường: cách đáy khung --road-b và cao --road-h. */
+  --road-b: 8px;
+  --road-h: 36px;
+  position: relative;
+  flex: none;
+  /* Tràn ra sát mép trái, mép phải và mép trên của màn hình (không còn thanh header): bù đúng phần
+     đệm của .screen (base.css, --screen-top gồm cả vùng an toàn) và kéo dãn hết bề ngang. Cao thêm
+     đúng phần vùng an toàn để bầu trời phủ cả phía dưới thanh trạng thái. Không bo góc, không viền. */
+  align-self: stretch;
+  margin: calc(var(--screen-top, 16px) * -1) calc(var(--screen-pad-x, 16px) * -1) 0;
+  height: calc(84px + env(safe-area-inset-top, 0px));
+  overflow: hidden;
+  /* Đường chân trời cao hơn mép trên con đường 4px nên hàng cây (gốc ở mép trên con đường) luôn
+     đứng trên bãi cỏ, dù khung cao hay thấp. */
+  --horizon: calc(var(--road-b) + var(--road-h) + 4px);
+  background: linear-gradient(
+    to top,
+    #7fc765 0,
+    #a8dd8c var(--horizon),
+    #fff2f8 var(--horizon),
+    #ffd6ea 100%
+  );
+}
+
+/* Con đường đất, có vạch đứt ở giữa. */
+.chase-road {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: var(--road-b);
+  height: var(--road-h);
+  border-radius: 18px;
+  background: linear-gradient(to bottom, #e6cfa6, #d3b685);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+}
+
+.chase-road::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: calc(50% - 1.5px);
+  border-top: 3px dashed rgba(255, 255, 255, 0.75);
+}
+
+/* Hàng cây ở xa: đứng sau con đường, gốc ngay đường chân trời. Cả hàng mờ đi cùng lúc (opacity
+   của nhóm nên cây chồng lên nhau không lộ đường viền) và có lớp sương cùng màu trời phủ dần
+   từ gốc lên, nên trông lùi ra xa và nhường chỗ cho các nhân vật. */
+.chase-forest {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--road-b) + var(--road-h) - 3px);
+  height: 32px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.chase-forest::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(255, 242, 248, 0.6), rgba(255, 242, 248, 0) 75%);
+}
+
+.chase-tree {
+  position: absolute;
+  left: var(--x);
+  bottom: 0;
+  width: calc(var(--size) * 0.8);
+  height: var(--size);
+  margin-left: calc(var(--size) * -0.4);
+}
+
+/* Cả ba nhân vật: chân (mép dưới của hình) nằm đúng mép dưới của con đường, dù cao thấp khác
+   nhau. Mỗi bên đặt --h là chiều cao khung của mình và --pad là phần trống ở đáy khung (tỉ lệ
+   so với --h) giữa mép dưới của hình vẽ và mép dưới của khung; hạ khung xuống đúng chừng đó. */
+.chase-wolf,
+.chase-girl,
+.chase-house {
+  position: absolute;
+  bottom: calc(var(--road-b) - var(--h) * var(--pad));
+  height: var(--h);
+}
+
+/* Sói và cô bé chạy trên cùng một đường, từ đầu đường (--fw, --fg = 0) tới nhà bà (= 1). Ở 1, cô
+   bé đứng sát cửa nhà. Sói đuổi kịp cô bé khi hai vị trí bằng nhau. */
+.chase-wolf {
+  --h: var(--wolf-w);
+  /* Hình sói là cái đầu: đáy hình ở khoảng 88% chiều cao khung. */
+  --pad: 0.12;
+  width: var(--wolf-w);
+  left: calc(var(--edge) + (100% - var(--edge) * 2 - var(--house-w) - var(--wolf-w)) * var(--fw));
+  transition: left 450ms ease-out;
+}
+
+.chase-girl {
+  --h: var(--girl-w);
+  /* Đôi giày chạm đáy khung. */
+  --pad: 0;
+  width: var(--girl-w);
+  left: calc(var(--edge) + (100% - var(--edge) * 2 - var(--house-w) - var(--girl-w)) * var(--fg));
+  transition: left 450ms ease-out;
+}
+
+.chase-house {
+  --h: var(--house-w);
+  /* Hình ngôi nhà (Noto) có lề nhỏ ở đáy khung. */
+  --pad: 0.06;
+  right: var(--edge);
+  width: var(--house-w);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Hoạt hình Lottie của ngôi nhà phủ kín ô; lottie-web đặt kích thước cố định cho svg nên ép lại. */
+.chase-house-anim {
+  position: absolute;
+  inset: 0;
+}
+
+.chase-house-anim svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ---------- Về tới nhà bà ----------
+   Cô bé chạy tới sát cửa nhà và sói nhắm mắt ngủ, ngừng run. Khoảng 0,8 s sau, màn nghỉ ngơi
+   (HomeOverlay) hiện lên và cô bé nhảy vào nhà ở màn đó. */
+
+.chase-track.is-home .chase-wolf {
+  animation: none;
+}
+
+.chase-track.is-home .wolf-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(0.12);
+}
+
+/* Bọc hình: phủ kín khung để hiệu ứng chạy trên cả hình. */
+.chase-wolf > span,
+.chase-girl > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Sói chồm tới khi bé chọn sai. */
+.chase-lunge {
+  animation: chase-lunge 380ms ease-out;
+}
+
+/* Cô bé nhảy lên khi bé trả lời đúng. */
+.chase-hop {
+  animation: chase-hop 420ms ease-out;
+}
+
+/* Sắp bị bắt: sói run lên. */
+.chase-wolf.is-danger {
+  animation: chase-shiver 160ms ease-in-out infinite alternate;
+}
+
+@keyframes chase-lunge {
+  40% {
+    transform: translateX(16px) scale(1.12);
+  }
+}
+
+@keyframes chase-hop {
+  40% {
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes chase-shiver {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+
+/* Màn thấp (cao dưới 600px, ví dụ iPhone SE 568px): khung hoạt cảnh thấp lại, nhân vật nhỏ hơn một
+   chút để câu đố bên dưới vẫn vừa màn hình đầu tiên. */
+@media (max-height: 600px) {
+  .chase-track {
+    --wolf-w: 44px;
+    --girl-w: 32px;
+    --house-w: 44px;
+    --road-b: 6px;
+    --road-h: 28px;
+    height: calc(64px + env(safe-area-inset-top, 0px));
+  }
+}

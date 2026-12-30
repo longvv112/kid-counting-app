@@ -1,0 +1,126 @@
+/* ---------- Quiz: Điền số còn thiếu ---------- */
+
+/* Mỗi số nằm trong một ô vuông, ô to dần theo giá trị: mỗi phần tử tự đặt --n (1..10),
+   cạnh ô = --missing-unit × (9 + 0,7 × n), chữ = 55% cạnh ô. Với --missing-unit 6px: ô 58px
+   (số 1) tới 96px (số 10), mỗi số lớn hơn 1 thì cạnh dài thêm khoảng 4px. Trên màn hẹp --missing-unit nhỏ lại để 4 ô lớn nhất (7..10) vẫn vừa một hàng.
+   Dùng chung cho dãy số và thẻ đáp án (.match-card--sized). */
+.missing-quiz {
+  --missing-unit: min(6px, 1.15vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+}
+
+/* 4 số liên tiếp, chỉ hiện chữ số (không khung). Chân chữ thẳng hàng để thấy số to dần. */
+.missing-sequence {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+  /* Đủ cao cho ô lớn nhất (số 10) để dãy không nhảy khi đổi câu. */
+  min-height: calc(var(--missing-unit) * 16);
+}
+
+/* Đầu tàu 🚂 ở đầu dãy số, chân thẳng hàng với các ô. */
+.missing-locomotive {
+  flex: none;
+  font-size: calc(var(--missing-unit) * 11);
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Ô vuông chứa số: cạnh và cỡ chữ to dần theo giá trị; chân các ô thẳng hàng. */
+.missing-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: calc(var(--missing-unit) * (9 + var(--n, 4) * 0.7));
+  height: calc(var(--missing-unit) * (9 + var(--n, 4) * 0.7));
+  box-sizing: border-box;
+  border: 3px solid var(--color-text);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: calc(var(--missing-unit) * (9 + var(--n, 4) * 0.7) * 0.55);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Chỗ trống: ô nét đứt có dấu ?, kích thước cố định (như số 5) để không lộ đáp án.
+   Viền chuyển nét liền khi đang kéo thẻ, phóng to khi thẻ ở ngay trên. */
+.missing-slot {
+  --n: 5;
+  border-style: dashed;
+  background-color: rgba(255, 255, 255, 0.6);
+  color: #6B7080;
+  transition:
+    transform var(--dur-fast),
+    width var(--dur-fast),
+    height var(--dur-fast);
+}
+
+.missing-slot.is-active {
+  border-style: solid;
+}
+
+.missing-slot.is-over {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px var(--color-text);
+}
+
+/* Điền đúng: ô đổi sang kích thước của số (--n đặt inline), như các ô khác trong dãy. */
+.missing-slot.is-filled {
+  border-style: solid;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Thẻ đáp án: chân thẻ thẳng hàng, mỗi chỗ đủ cao cho thẻ lớn nhất.
+   Đặt trong một khay riêng (nền mờ, lõm vào, có đường kẻ nét đứt phía trên) để tách phần
+   đáp án khỏi dãy số câu hỏi. */
+.missing-cards {
+  position: relative;
+  align-items: flex-end;
+  gap: 16px;
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  padding: 16px 12px 20px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Đường kẻ chia câu hỏi và đáp án, nằm giữa dãy số và khay. */
+.missing-cards::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 10%;
+  right: 10%;
+  border-top: 3px dashed rgba(31, 36, 48, 0.35);
+  pointer-events: none;
+}
+
+.missing-cards .match-card-slot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  /* Rộng đúng bằng thẻ của nó (--n đặt inline), nên khi thẻ đã được điền lên dãy số thì ô
+     vẫn giữ chỗ và các thẻ còn lại không dịch chuyển. */
+  width: calc(var(--missing-unit) * (9 + var(--n, 4) * 0.7));
+  height: calc(var(--missing-unit) * 16);
+}
+
+/* Thẻ đáp án của Điền số còn thiếu: ô vuông to dần theo giá trị (--n), cùng kích thước với ô
+   của số đó trong dãy (xem .missing-number). Giữ khung, nền và bóng nổi của thẻ kéo được. */
+.match-card.match-card--sized {
+  width: calc(var(--missing-unit, 6px) * (9 + var(--n, 4) * 0.7));
+  height: calc(var(--missing-unit, 6px) * (9 + var(--n, 4) * 0.7));
+  border-radius: 12px;
+  font-size: calc(var(--missing-unit, 6px) * (9 + var(--n, 4) * 0.7) * 0.55);
+}

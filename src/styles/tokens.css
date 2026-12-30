@@ -1,0 +1,42 @@
+:root {
+  /* Nền theo số: các sắc hồng pastel (hồng, đào, hồng tím, tử đinh hương...),
+     vẫn khác nhau nhẹ giữa các số. */
+  --num-bg-1:  #FFE0EC;
+  --num-bg-2:  #FFE6DE;
+  --num-bg-3:  #FDE1F4;
+  --num-bg-4:  #FFEBF3;
+  --num-bg-5:  #F5E1FF;
+  --num-bg-6:  #FFE3E8;
+  --num-bg-7:  #EFE3FF;
+  --num-bg-8:  #FFE9DC;
+  --num-bg-9:  #FBDCEB;
+  --num-bg-10: #FFF0F6;
+
+  --color-text: #1F2430;
+  --color-surface: #FFFFFF;
+  --color-try-again: #FFD27F;
+  /* Màu chủ đạo (trùng theme-color của PWA). */
+  --color-primary: #E9559B;
+  /* Nền nút đang được chọn: màu chủ đạo pha trong suốt. */
+  --color-primary-soft: rgba(233, 85, 155, 0.22);
+  /* Bảng số của bạn gấu khi đủ kẹo. */
+  --color-selected: #9BE3A8;
+
+  /* Bóng của nút: nổi (bấm được), lún (đang nhấn), lõm (đang được chọn). */
+  --btn-raised: 0 5px 0 rgba(0, 0, 0, 0.22), 0 9px 12px rgba(0, 0, 0, 0.14);
+  --btn-pressed: 0 2px 0 rgba(0, 0, 0, 0.22), 0 3px 5px rgba(0, 0, 0, 0.14);
+  --btn-sunken: inset 0 3px 6px rgba(0, 0, 0, 0.35);
+
+  --font-main: "Baloo 2", ui-rounded, "Nunito", system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+
+  --dur-fast: 100ms;
+  --dur-base: 250ms;
+  --dur-shake: 300ms;
+  --dur-confetti: 1000ms;
+}
+
+body {
+  font-size: 16px;
+  font-family: var(--font-main);
+}

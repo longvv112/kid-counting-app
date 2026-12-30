@@ -1,0 +1,38 @@
+/* ---------- Hình emoji (ảnh tĩnh, hoạt hình, ký tự dự phòng) ---------- */
+
+.emoji-figure {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.emoji-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.emoji-anim {
+  position: absolute;
+  inset: 0;
+}
+
+/* lottie-web đặt kích thước inline cho svg; ép vừa khung. */
+.emoji-anim svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.emoji-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+}

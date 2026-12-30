@@ -1,0 +1,37 @@
+M	src/App.tsx
+
+M	src/assets/emoji/NOTICE.md
+A	src/assets/emoji/house.json
+
+M	src/pages/parent/ParentScreen.css
+M	src/pages/parent/ParentScreen.tsx
+A	src/pages/parent/ParentSection.tsx
+M	src/pages/quiz/QuizScreen.css
+M	src/pages/quiz/QuizScreen.tsx
+A	src/pages/quiz/chase/CaughtOverlay.css
+A	src/pages/quiz/chase/CaughtOverlay.tsx
+A	src/pages/quiz/chase/ChaseHouse.tsx
+A	src/pages/quiz/chase/ChaseScenery.tsx
+A	src/pages/quiz/chase/ChaseTrack.css
+A	src/pages/quiz/chase/ChaseTrack.tsx
+A	src/pages/quiz/chase/HomeOverlay.css
+A	src/pages/quiz/chase/HomeOverlay.tsx
+A	src/pages/quiz/chase/RedHood.tsx
+A	src/pages/quiz/chase/Wolf.tsx
+A	src/pages/quiz/chase/chaseLogic.ts
+A	src/pages/quiz/chase/useChase.ts
+A	src/pages/quiz/chase/useChaseGoal.ts
+A	src/pages/quiz/chase/useChaseOn.ts
+
+M	src/shared/components/HoldButton.tsx
+M	src/shared/components/NavBar.css
+M	src/shared/components/NavBar.tsx
+A	src/shared/logic/chaseGoals.ts
+M	src/shared/logic/settingsStorage.ts
+M	src/shared/logic/soundService.ts
+
+M	src/styles/animations.css
+M	src/styles/base.css
+
+
+git diff --cached --name-status --diff-filter=AMD > changes.txt

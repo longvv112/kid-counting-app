@@ -1,0 +1,47 @@
+/* Màn Chơi: hàng nút 🔊 phía trên câu đố và nút ⏭️ bỏ qua. */
+
+/* ---------- Quiz: hàng nút 🔊 và nhóm đồ vật dùng chung ---------- */
+
+.listen-top,
+.compare-top,
+.count-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Nút ⏭️ bỏ qua câu quiz: cố định ở góc dưới bên phải, đối xứng với nút ☰ ở góc dưới bên trái; nhỏ
+   và trong suốt (chỉ còn biểu tượng, có quầng sáng nhạt) để không chiếm sự chú ý của bé. Nằm
+   dưới lớp phủ ▶ (z-index 100). Các kiểu nút chung (base.css) được ghi đè bằng bộ chọn dài hơn. */
+.control-button.skip-button {
+  position: fixed;
+  right: calc(8px + env(safe-area-inset-right, 0px));
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 4px;
+  border-color: transparent;
+  box-shadow: none;
+  font-size: 22px;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.95);
+  /* Nền trong suốt, chỉ tô dần màu chủ đạo theo thời gian giữ (--hold do HoldButton đặt, 0deg..360deg). */
+  background: conic-gradient(
+    var(--color-primary-soft) var(--hold, 0deg),
+    transparent 0
+  );
+  /* Giữ lâu không bị cuộn trang, bôi đen hay hiện menu của hệ thống. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Đang giữ: thu nhỏ nhẹ, không lún xuống như các nút khác. */
+.control-button.skip-button[data-pressed]:not(:disabled) {
+  translate: none;
+  box-shadow: none;
+  transform: scale(0.88);
+}
